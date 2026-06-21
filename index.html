@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonaLearn-Motion | AI Studio</title>
+    <style>
+        /* Modern Pro Dark-Theme Design */
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+            background-color: #000000; 
+            color: #f3f4f6; 
+            margin: 0;
+            padding: 40px 20px; 
+            display: flex;
+            justify-content: center;
+        }
+        .studio-container { 
+            width: 100%;
+            max-width: 900px; 
+            background: #0a0a0c; 
+            padding: 40px; 
+            border-radius: 24px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8); 
+            border: 1px solid #1f1f23; 
+        }
+        
+        /* Clean Center-Aligned Title Dashboard */
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .brand-title { 
+            font-size: 42px; 
+            font-weight: 800; 
+            color: #ffffff; 
+            letter-spacing: -0.5px;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: #818cf8;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Control Panel Layout */
+        .config-panel {
+            background: #111115;
+            border: 1px solid #1f1f23;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+        .config-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .config-group label {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        select { 
+            background: #18181c; 
+            color: #ffffff; 
+            border: 1px solid #2d2d34; 
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        select:focus {
+            border-color: #6366f1;
+        }
+
+        /* 4-Scene Generation Workspace */
+        .workspace-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 24px; 
+        }
+        .scene-card { 
+            background: #111115; 
+            padding: 24px; 
+            border-radius: 16px; 
+            border: 1px solid #1f1f23; 
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+        .scene-card h3 { 
+            margin: 0 0 12px 0; 
+            color: #ffffff; 
+            font-size: 16px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .time-tag {
+            font-size: 11px;
+            color: #9ca3af;
+            background: #18181c;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid #2d2d34;
+        }
+        textarea { 
+            background: #18181c; 
+            color: #ffffff; 
+            border: 1px solid #2d2d34; 
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            height: 70px; 
+            resize: none; 
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+        textarea:focus {
+            border-color: #6366f1;
+        }
+        button { 
+            background: #ffffff; 
+            color: #000000; 
+            border: none;
+            padding: 12px;
+            margin-top: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer; 
+            transition: 0.2s; 
+        }
+        button:hover { 
+            background: #e5e7eb;
+            transform: translateY(-1px);
+        }
+        .status-tracker { 
+            color: #9ca3af; 
+            font-size: 13px; 
+            margin-top: 12px; 
+            text-align: center;
+            font-weight: 500;
+        }
+        video { 
+            width: 100%; 
+            border-radius: 10px; 
+            background: #000000; 
+            margin-top: 14px; 
+            display: none; 
+            border: 1px solid #2d2d34;
+        }
+
+        /* Responsive handling for smaller tablet/mobile displays */
+        @media (max-width: 768px) {
+            .workspace-grid, .config-panel { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="studio-container">
+    <!-- Clean Beautiful App Header -->
+    <div class="header-section">
+        <h1 class="brand-title">SonaLearn-Motion</h1>
+        <div class="brand-badge">Educational AI Video Studio by Sangam & Sona</div>
+    </div>
+
+    <!-- Global App Engine Setup Controls -->
+    <div class="config-panel">
+        <div class="config-group">
+            <label for="engineSelect">Core Video Model AI Engine</label>
+            <select id="engineSelect">
+                <option value="multimodalart/Wan2.1-2B-T2V">Wan 2.1 (Cinematic Realism - Recommended)</option>
+                <option value="aifsh/LTX-Video">LTX-Video (Fast High-Speed Rendering)</option>
+                <option value="smartdigitalnetworks/Mochi-1-Preview">Mochi 1 (Fluid Physics & Animation)</option>
+            </select>
+        </div>
+        <div class="config-group">
+            <label for="aspectSelect">Target Canvas Aspect Ratio</label>
+            <select id="aspectSelect">
+                <option value="16:9">16:9 widescreen (YouTube Explainer Clips)</option>
+                <option value="9:16">9:16 Vertical (Shorts / Reels Layout)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- 4-Scene Sequence System -->
+    <div class="workspace-grid">
+        <!-- SCENE 1 -->
+        <div class="scene-card">
+            <h3><span>🎬 Scene 1</span> <span class="time-tag">0:00 - 0:15</span></h3>
+            <textarea id="prompt1" placeholder="Visual introduction hook description..."></textarea>
+            <button onclick="generateScene(1)">Render Scene 1</button>
+            <div id="status1" class="status-tracker">Ready to deploy</div>
+            <video id="video1" controls></video>
+        </div>
+
+        <!-- SCENE 2 -->
+        <div class="scene-card">
+            <h3><span>🎬 Scene 2</span> <span class="time-tag">0:15 - 0:30</span></h3>
+            <textarea id="prompt2" placeholder="First educational concept illustration..."></textarea>
+            <button onclick="generateScene(2)">Render Scene 2</button>
+            <div id="status2" class="status-tracker">Ready to deploy</div>
+            <video id="video2" controls></video>
+        </div>
+
+        <!-- SCENE 3 -->
+        <div class="scene-card">
+            <h3><span>🎬 Scene 3</span> <span class="time-tag">0:30 - 0:45</span></h3>
+            <textarea id="prompt3" placeholder="Second educational concept or example..."></textarea>
+            <button onclick="generateScene(3)">Render Scene 3</button>
+            <div id="status3" class="status-tracker">Ready to deploy</div>
+            <video id="video3" controls></video>
+        </div>
+
+        <!-- SCENE 4 -->
+        <div class="scene-card">
+            <h3><span>🎬 Scene 4</span> <span class="time-tag">0:45 - 1:00+</span></h3>
+            <textarea id="prompt4" placeholder="Outro conclusion or call-to-action summary..."></textarea>
+            <button onclick="generateScene(4)">Render Scene 4</button>
+            <div id="status4" class="status-tracker">Ready to deploy</div>
+            <video id="video4" controls></video>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+  import { Client } from "https://jsdelivr.net";
+
+  window.generateScene = async function(sceneNumber) {
+    const promptInput = document.getElementById("prompt" + sceneNumber).value;
+    const chosenSpace = document.getElementById("engineSelect").value;
+    const currentStatus = document.getElementById("status" + sceneNumber);
+    const targetVideo = document.getElementById("video" + sceneNumber);
+
+    if (!promptInput.trim()) {
+        alert("Please enter a scene prompt before rendering!");
+        return;
+    }
+
+    currentStatus.innerText = "Connecting to engine cluster. Compiling frames...";
+    targetVideo.style.display = "none";
+
+    try {
+      const client = await Client.connect(chosenSpace);
+      const result = await client.predict("/predict", { prompt: promptInput });
+      const videoUrl = result.data.url;
+      
+      currentStatus.innerText = "Rendering fully complete!";
+      targetVideo.src = videoUrl;
+      targetVideo.style.display = "block";
+      targetVideo.play();
+
+    } catch (error) {
+      console.error(error);
+      currentStatus.innerText = "Cluster queue full. Switch engines or retry!";
+    }
+  }
+</script>
+
+</body>
+</html>
